@@ -24,6 +24,30 @@
           "value": "这道题考察同一族集合能否在有限个和集阶数上分别实现任意指定的实数测度差。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum sizes n = H = 2, order h = 1, order h = H, and the final adjacent pair are included. An empty witness may be replaced by the singleton {0} while preserving each positive-order measure.",
+        "correspondence": {
+          "conclusion": "A single family witnesses the equation for each order and adjacent pair, with the first measure minus the second in the direction of Problem 2.",
+          "correspondence": "Zero-based Lean indices reindex the source rows and orders by adding one. The adjacent Lean set indices i.val and i.val + 1 become the source pair i and i + 1 under this reindexing.",
+          "definitions": "The p. 1 definition allows independent summands with repetitions, represented by the Mathlib Pointwise natural action. Real volume and its completion give Lebesgue measure and measurability.",
+          "hypotheses": "The sizes n and H are at least two and each input entry is an arbitrary real. The resulting sumsets are required to be measurable with finite measure for all stated indices.",
+          "reviewer": "site-review-3h7W6n70ttdjGxnj-_9osOF8VIJetC2w0854YkQH0jg",
+          "scope": "This target is the real-line portion of Problem 2. The ambient Haar-measure alternative on p. 3 has its own question of group quantification.",
+          "source_statement": "Nathanson, Sumset size races for measurable sets, arXiv:2601.11490v1, §1, printed and PDF p. 3, Problem 2, real-line clause and the following question about the general case."
+        },
+        "dependencies": "The frozen Target imports Mathlib and uses its natural numbers, Fin, pointwise set sums, completed measurability for volume, and real measure conversion.",
+        "domains": "The domain is the real line with real addition and Lebesgue measure. The family and array range over the finite indices set by n and H.",
+        "evidence": {
+          "audit_sha256": "ce8df95d82dc1339f29617dfbcd51a5597fe02e14810c22cec505de626630aa0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d87dbd844a40d5d0f4bac067cd113dc876c000b045123853d0a72274d884aac0"
+        },
+        "nonvacuity": "The size hypotheses allow n = H = 2 and arbitrary entries at both orders. For the zero array, the common interval [0,1] is a measurable finite-volume witness at every positive order.",
+        "preparer": "site-publication-9c7777e7fb0845b05751e186ee99ad4c49e141b6",
+        "reviewer": "site-review-3h7W6n70ttdjGxnj-_9osOF8VIJetC2w0854YkQH0jg",
+        "source_sha256": "925c54750953c01c943b7cd858d953c4656ff0ce23d36c43e5591f2d9f70c32c",
+        "target_digest": "2e664d0fb5261d07c478343fbf782e5bb9c4da4f081c655648067e6aeadfd202"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "9c7777e7fb0845b05751e186ee99ad4c49e141b6",
         "sha256": "925c54750953c01c943b7cd858d953c4656ff0ce23d36c43e5591f2d9f70c32c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e664d0fb5261d07c478343fbf782e5bb9c4da4f081c655648067e6aeadfd202"
     }
   }
