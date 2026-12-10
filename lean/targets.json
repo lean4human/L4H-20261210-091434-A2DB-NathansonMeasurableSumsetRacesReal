@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091434-A2DB-NathansonMeasurableSumsetRacesReal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,H\\ge 2$ be integers and let $\\theta_{i,h}\\in\\mathbb R$ be given for $1\\le i<n$ and $1\\le h\\le H$. Can these values be realized by Lebesgue-measurable sets $A_1,\\ldots,A_n\\subseteq\\mathbb R$ satisfying the following equalities?\n$$\\mu(hA_i)-\\mu(hA_{i+1})=\\theta_{i,h}\\qquad(1\\le i<n,\\ 1\\le h\\le H).$$",
+          "title": "Nathanson’s Problem 2 on Lebesgue-measure differences of iterated sumsets",
+          "value": "The question asks whether one family of sets can realize exact real measure differences independently at each of finitely many sumset orders."
+        },
+        "zh": {
+          "statement": "设 $n,H\\ge 2$ 为整数。对每个 $1\\le i<n$ 和 $1\\le h\\le H$，给定实数 $\\theta_{i,h}$。这些实数能否由同一族勒贝格可测集 $A_1,\\ldots,A_n\\subseteq\\mathbb R$ 按下式实现？\n$$\\mu(hA_i)-\\mu(hA_{i+1})=\\theta_{i,h}\\qquad(1\\le i<n,\\ 1\\le h\\le H).$$",
+          "title": "Nathanson 第 2 题（实数轴上重和集的勒贝格测度差）",
+          "value": "这道题考察同一族集合能否在有限个和集阶数上分别实现任意指定的实数测度差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melvyn B. Nathanson"
+        ],
+        "locator": "arXiv:2601.11490v1, §1, printed and PDF p. 3, Problem 2, real-line clause. The h-fold sumset is defined in §1 on p. 1.",
+        "path": "README.md",
+        "prior_credit": "Nathanson poses the question and proves the case of a common positive real multiple of an integer array in Theorem 5. The cited TrureTuring theorem realizes arbitrary real arrays on the real line with compact witnesses.",
+        "revision": "9c7777e7fb0845b05751e186ee99ad4c49e141b6",
+        "sha256": "925c54750953c01c943b7cd858d953c4656ff0ce23d36c43e5591f2d9f70c32c"
+      },
+      "state": "preparing",
+      "target_digest": "2e664d0fb5261d07c478343fbf782e5bb9c4da4f081c655648067e6aeadfd202"
+    }
+  }
 }
