@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = H = 2 the guard admits one adjacent pair and two orders. Values below two fall outside the source domain.",
+      "clause": "size-bounds",
+      "conclusion": "At every allowed size the prescription holds for every real array of adjacent-pair and order entries.",
+      "definitions": "Lean natural numbers include every integer at least two, so the two guarded natural indices give the paper’s size domain.",
+      "dependencies": "The natural-number binders and inequalities use Mathlib’s standard arithmetic, with no structural hypotheses on the real line.",
+      "hypotheses": "The implications supply exactly the lower bounds 2 ≤ n and 2 ≤ H stated at the start of Problem 2.",
+      "nonvacuity": "The pair n = 2, H = 2 satisfies both guards, and its array type allows arbitrary values at its two coordinates.",
+      "quantifiers": "The first two universal binders range over n and H before any data array or set family is chosen.",
+      "scope_and_credit": "These two lower bounds are part of Nathanson’s real-line question in §1, p. 3 of arXiv:2601.11490v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin (n - 1) and Fin H include the final row and order, corresponding respectively to i = n - 1 and h = H.",
+      "clause": "real-input-array",
+      "conclusion": "The array fixes one prescribed difference for each adjacent pair and order, and the subsequent existential family realizes them together.",
+      "definitions": "A source row i corresponds to i.val + 1 in Fin (n - 1). A source order h corresponds to k.val + 1 in Fin H.",
+      "dependencies": "The guarded bounds make natural subtraction n - 1 equal to the paper’s number of adjacent pairs. Fin implements each initial segment.",
+      "hypotheses": "All array entries range independently over the real numbers, including arbitrary mixtures of signs and scales.",
+      "nonvacuity": "At n = H = 2 one may prescribe entries 1 and √2 for the sole adjacent pair at its two orders.",
+      "quantifiers": "For each admissible n and H, Lean universally quantifies over every real-valued function on the two finite index types.",
+      "scope_and_credit": "Nathanson’s p. 3 Problem 2 asks for arbitrary real entries. The same page credits Theorem 5 with common positive multiples of integer arrays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the p. 1 convention requires nonempty sets, replacing an empty witness by {0} preserves every positive-order measure, including at h = 1.",
+      "clause": "real-set-family",
+      "conclusion": "The same family supplies both sets in every adjacent difference at every specified order on the real line.",
+      "definitions": "Fin n → Set ℝ lists the sets A₁ to Aₙ. The condition at k.val = 0 gives completed-Lebesgue measurability of the sets themselves.",
+      "dependencies": "Set ℝ fixes the additive real line. Mathlib’s NullMeasurableSet for volume expresses measurability for its completion.",
+      "hypotheses": "Existence is asserted for all allowed real arrays. Measurability and finite measure are properties required of the resulting family.",
+      "nonvacuity": "Taking every Aᵢ equal to [0,1] gives a measurable finite-volume family satisfying every difference for the zero array.",
+      "quantifiers": "One existential family of n sets follows the universal choice of the entire array and precedes quantification over the orders.",
+      "scope_and_credit": "The real-line existence question is Nathanson’s. The fixed TrureTuring citation supplies a stronger compact-witness result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order h = 1 gives A itself. Order zero is outside the displayed index range.",
+      "clause": "sumset-definition",
+      "conclusion": "The measurability and the prescribed differences refer to the same sumset of all h-term real sums in the source.",
+      "definitions": "Pointwise natural multiplication of a set by k.val + 1 is repeated Minkowski addition, giving precisely the set in the p. 1 definition.",
+      "dependencies": "The Pointwise scope selects the natural scalar action on additive sets, and volume on ℝ supplies Lebesgue measure after completion.",
+      "hypotheses": "The order is positive because k.val + 1 ranges from 1 to H, and the addition operation is real addition.",
+      "nonvacuity": "For A = {1,2}, taking the same summand twice gives 2 and 4 in 2A, together with 3 from the mixed pair.",
+      "quantifiers": "For each positive order the summand positions range independently over the same set, so a point may be chosen more than once.",
+      "scope_and_credit": "The h-fold sumset definition is in §1, p. 1. Problem 2 uses that operation on real sets in §1, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both end sets are used by adjacent pairs because n ≥ 2. Measure zero is allowed and infinite measure is excluded.",
+      "clause": "defined-finite-measures",
+      "conclusion": "Both operands of each subtraction have defined finite measure and volume.real therefore uses their actual real values.",
+      "definitions": "NullMeasurableSet expresses measurability in the completion of real volume, while volume ≠ ⊤ asserts finiteness of the same sumset.",
+      "dependencies": "Mathlib represents measure values by extended nonnegative reals. The finiteness guard is needed because the real conversion sends infinity to zero.",
+      "hypotheses": "These are witness obligations that make every displayed subtraction a difference of ordinary real Lebesgue measures.",
+      "nonvacuity": "For each finite h, the h-fold sum of [0,1] is [0,h], a measurable set of finite volume, so the obligations admit witnesses.",
+      "quantifiers": "For the chosen family, this conjunct ranges over every i in Fin n and every k in Fin H before the adjacent equalities.",
+      "scope_and_credit": "Problem 2 displays finite real-valued differences. The frozen manuscript makes the measurability and finiteness of their terms explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last adjacent pair is Aₙ₋₁ and Aₙ, and the asserted order range includes h = 1 and h = H.",
+      "clause": "adjacent-equalities",
+      "conclusion": "The first family member’s sumset measure minus the following member’s sumset measure equals θ i k, in the sign printed in Problem 2.",
+      "definitions": "The two Fin n indices use values i.val and i.val + 1. Each measure uses the positive order k.val + 1.",
+      "dependencies": "Mathlib supplies real subtraction and real-valued volume. The two omega subterms establish that the adjacent indices belong to Fin n.",
+      "hypotheses": "The preceding conjunct establishes completed Lebesgue measurability and finiteness of the sumsets on both sides of the subtraction.",
+      "nonvacuity": "The two witness measures can differ even at h = 1. For intervals of lengths two and one in that order the difference is 1.",
+      "quantifiers": "For every adjacent-pair index in Fin (n - 1) and every order index in Fin H, the equation holds for one shared family.",
+      "scope_and_credit": "The equation follows Nathanson’s p. 3 statement. Equality of all later sumsets belongs to the TrureTuring citation and lies outside these obligations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d87dbd844a40d5d0f4bac067cd113dc876c000b045123853d0a72274d884aac0",
+  "repository": "lean4human/L4H-20261210-091434-A2DB-NathansonMeasurableSumsetRacesReal",
+  "reviewer_operation": "site-review-3h7W6n70ttdjGxnj-_9osOF8VIJetC2w0854YkQH0jg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In arXiv:2601.11490v1, §1 p. 3, Problem 2 gives the two size bounds, arbitrary real entries, one real set family and every oriented adjacent-pair equality through order H. Section 1 p. 1 defines the repeated sum. The six clauses anchor these obligations and the defined finite measures in the frozen manuscript and Lean file. The optional nonempty convention is preserved at the existence level by replacing empty witnesses with {0}. The restricted Theorem 5 and the coordinate for the Haar parenthetical are accounted for separately from this real-line proposition.",
+  "source_digest": "925c54750953c01c943b7cd858d953c4656ff0ce23d36c43e5591f2d9f70c32c",
+  "target_id": "proposition"
+}

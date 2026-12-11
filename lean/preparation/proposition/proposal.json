@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,H\\ge 2$ be integers",
+      "id": "size-bounds",
+      "lean_fragment": "  ∀ (n H : ℕ), 2 ≤ n → 2 ≤ H →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\theta_{i,h}\\in\\mathbb R$ be given for $1\\le i<n$ and $1\\le h\\le H$.",
+      "id": "real-input-array",
+      "lean_fragment": "    ∀ θ : Fin (n - 1) → Fin H → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can these values be realized by Lebesgue-measurable sets $A_1,\\ldots,A_n\\subseteq\\mathbb R$",
+      "id": "real-set-family",
+      "lean_fragment": "      ∃ A : Fin n → Set ℝ,\n        (∀ (i : Fin n) (k : Fin H),\n          NullMeasurableSet ((k.val + 1) • A i) volume ∧\n            volume ((k.val + 1) • A i) ≠ ⊤) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mu$ is Lebesgue measure and $hA=\\{a_1+\\cdots+a_h:a_1,\\ldots,a_h\\in A\\}$, with repetitions allowed.",
+      "id": "sumset-definition",
+      "lean_fragment": "          NullMeasurableSet ((k.val + 1) • A i) volume ∧\n            volume ((k.val + 1) • A i) ≠ ⊤) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $1\\le i\\le n$ and $1\\le h\\le H$, the set $hA_i$ must be Lebesgue-measurable and have finite measure so that the displayed differences are real.",
+      "id": "defined-finite-measures",
+      "lean_fragment": "        (∀ (i : Fin n) (k : Fin H),\n          NullMeasurableSet ((k.val + 1) • A i) volume ∧\n            volume ((k.val + 1) • A i) ≠ ⊤) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mu(hA_i)-\\mu(hA_{i+1})=\\theta_{i,h}\\qquad(1\\le i<n,\\ 1\\le h\\le H).$$",
+      "id": "adjacent-equalities",
+      "lean_fragment": "        ∀ (i : Fin (n - 1)) (k : Fin H),\n          volume.real ((k.val + 1) • A ⟨i.val, by\n            have hi := i.isLt\n            omega⟩) -\n            volume.real ((k.val + 1) • A ⟨i.val + 1, by\n              have hi := i.isLt\n              omega⟩) = θ i k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c7777e7fb0845b05751e186ee99ad4c49e141b6",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full real-line prescription for arbitrary real arrays and makes the measurability and finiteness of every term explicit.",
+      "credit": "Melvyn B. Nathanson poses Problem 2 and proves the common positive multiple of an integer array case in Theorem 5. TrureTuring is credited separately for the compact-witness result for arbitrary real arrays.",
+      "motivation": "The question asks whether one family of real sets can prescribe exact Lebesgue-measure differences at several sumset orders at once.",
+      "statement": "Let $n,H\\ge 2$ be integers and let $\\theta_{i,h}\\in\\mathbb R$ be given for $1\\le i<n$ and $1\\le h\\le H$. Can these values be realized by Lebesgue-measurable sets $A_1,\\ldots,A_n\\subseteq\\mathbb R$ satisfying the following equalities?\n$$\\mu(hA_i)-\\mu(hA_{i+1})=\\theta_{i,h}\\qquad(1\\le i<n,\\ 1\\le h\\le H).$$",
+      "title": "Nathanson’s Problem 2 on Lebesgue-measure differences of iterated sumsets"
+    },
+    "zh": {
+      "contribution": "形式命题覆盖实数轴情形中的任意实数数组，并明确要求每个参与差值的和集勒贝格可测且测度有限。",
+      "credit": "Melvyn B. Nathanson 提出第 2 题，并在定理 5 中证明由同一个正实数缩放整数数组的情形。任意实数数组的紧集实现归于另行引述的 TrureTuring 结果。",
+      "motivation": "问题考察能否用同一族实数集合同时指定多个阶数上的重和集勒贝格测度差。",
+      "statement": "设 $n,H\\ge 2$ 为整数。对每个 $1\\le i<n$ 和 $1\\le h\\le H$，给定实数 $\\theta_{i,h}$。这些实数能否由同一族勒贝格可测集 $A_1,\\ldots,A_n\\subseteq\\mathbb R$ 按下式实现？\n$$\\mu(hA_i)-\\mu(hA_{i+1})=\\theta_{i,h}\\qquad(1\\le i<n,\\ 1\\le h\\le H).$$",
+      "title": "Nathanson 第 2 题（实数轴上重和集的勒贝格测度差）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091434-A2DB-NathansonMeasurableSumsetRacesReal",
+  "review_scope": {
+    "boundary_cases": "The minimum sizes n = H = 2, order h = 1, order h = H, and the final adjacent pair are included. An empty witness may be replaced by the singleton {0} while preserving each positive-order measure.",
+    "correspondence": {
+      "conclusion": "A single family witnesses the equation for each order and adjacent pair, with the first measure minus the second in the direction of Problem 2.",
+      "correspondence": "Zero-based Lean indices reindex the source rows and orders by adding one. The adjacent Lean set indices i.val and i.val + 1 become the source pair i and i + 1 under this reindexing.",
+      "definitions": "The p. 1 definition allows independent summands with repetitions, represented by the Mathlib Pointwise natural action. Real volume and its completion give Lebesgue measure and measurability.",
+      "hypotheses": "The sizes n and H are at least two and each input entry is an arbitrary real. The resulting sumsets are required to be measurable with finite measure for all stated indices.",
+      "reviewer": "site-review-3h7W6n70ttdjGxnj-_9osOF8VIJetC2w0854YkQH0jg",
+      "scope": "This target is the real-line portion of Problem 2. The ambient Haar-measure alternative on p. 3 has its own question of group quantification.",
+      "source_statement": "Nathanson, Sumset size races for measurable sets, arXiv:2601.11490v1, §1, printed and PDF p. 3, Problem 2, real-line clause and the following question about the general case."
+    },
+    "dependencies": "The frozen Target imports Mathlib and uses its natural numbers, Fin, pointwise set sums, completed measurability for volume, and real measure conversion.",
+    "domains": "The domain is the real line with real addition and Lebesgue measure. The family and array range over the finite indices set by n and H.",
+    "nonvacuity": "The size hypotheses allow n = H = 2 and arbitrary entries at both orders. For the zero array, the common interval [0,1] is a measurable finite-volume witness at every positive order.",
+    "preparer": "site-publication-9c7777e7fb0845b05751e186ee99ad4c49e141b6",
+    "reviewer": "site-review-3h7W6n70ttdjGxnj-_9osOF8VIJetC2w0854YkQH0jg",
+    "source_sha256": "925c54750953c01c943b7cd858d953c4656ff0ce23d36c43e5591f2d9f70c32c",
+    "target_digest": "2e664d0fb5261d07c478343fbf782e5bb9c4da4f081c655648067e6aeadfd202"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "arXiv:2601.11490v1, §1, printed and PDF p. 3, Problem 2, real-line clause. The h-fold sumset is defined in §1 on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Nathanson poses the question and proves the case of a common positive real multiple of an integer array in Theorem 5. The cited TrureTuring theorem realizes arbitrary real arrays on the real line with compact witnesses.",
+    "revision": "9c7777e7fb0845b05751e186ee99ad4c49e141b6",
+    "sha256": "925c54750953c01c943b7cd858d953c4656ff0ce23d36c43e5591f2d9f70c32c"
+  },
+  "source_digest": "925c54750953c01c943b7cd858d953c4656ff0ce23d36c43e5591f2d9f70c32c",
+  "sources": {
+    "README.md": {
+      "sha256": "925c54750953c01c943b7cd858d953c4656ff0ce23d36c43e5591f2d9f70c32c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped Pointwise\n\n/-- A natural multiple of a set is its iterated Minkowski sum. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n H : ℕ), 2 ≤ n → 2 ≤ H →\n    ∀ θ : Fin (n - 1) → Fin H → ℝ,\n      ∃ A : Fin n → Set ℝ,\n        (∀ (i : Fin n) (k : Fin H),\n          NullMeasurableSet ((k.val + 1) • A i) volume ∧\n            volume ((k.val + 1) • A i) ≠ ⊤) ∧\n        ∀ (i : Fin (n - 1)) (k : Fin H),\n          volume.real ((k.val + 1) • A ⟨i.val, by\n            have hi := i.isLt\n            omega⟩) -\n            volume.real ((k.val + 1) • A ⟨i.val + 1, by\n              have hi := i.isLt\n              omega⟩) = θ i k\n",
+    "state": "preparing",
+    "target_digest": "2e664d0fb5261d07c478343fbf782e5bb9c4da4f081c655648067e6aeadfd202"
+  },
+  "target_id": "proposition"
+}
